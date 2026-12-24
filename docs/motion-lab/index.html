@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Lab, springs you can feel, by Kumar Shubham</title>
+<meta name="description" content="Motion Lab is an Android app for tuning spring and tween animations and copying the Jetpack Compose code.">
+<meta name="robots" content="index">
+<link rel="canonical" href="https://shubhamshrivastava26.github.io/motion-lab/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kumar Shubham">
+<meta property="og:title" content="Motion Lab, springs you can feel, by Kumar Shubham">
+<meta property="og:description" content="Motion Lab is an Android app for tuning spring and tween animations and copying the Jetpack Compose code.">
+<meta property="og:url" content="https://shubhamshrivastava26.github.io/motion-lab/">
+<meta property="og:image" content="https://shubhamshrivastava26.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kumar Shubham. I build apps with a poster maker's eye.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dededc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=cf2b5e69">
+<script src="/motion.js?v=0ac51c0b" defer></script>
+</head>
+<body class="app">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<a class="me" href="/"><i aria-hidden="true"></i>Kumar Shubham</a>
+<nav aria-label="Main"><a href="/#work">Work</a><a href="/#skills">Skills</a><a href="/#posters">Posters</a><a href="/#contact">Contact</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="top panel p-motion" data-scrub="leave"><div class="inner">
+<svg class="art curve" viewBox="0 0 1000 640" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="1000" y1="100" y2="100"/><polyline pathLength="1" points="0,600.0 10,597.0 20,588.6 30,575.5 40,558.5 50,538.2 60,515.4 70,490.6 80,464.3 90,437.1 100,409.3 110,381.4 120,353.8 130,326.6 140,300.2 150,274.7 160,250.5 170,227.5 180,205.9 190,185.7 200,167.1 210,150.1 220,134.6 230,120.7 240,108.2 250,97.3 260,87.7 270,79.5 280,72.5 290,66.8 300,62.1 310,58.5 320,55.9 330,54.0 340,53.0 350,52.6 360,52.8 370,53.6 380,54.8 390,56.4 400,58.3 410,60.4 420,62.7 430,65.2 440,67.8 450,70.4 460,73.1 470,75.7 480,78.3 490,80.8 500,83.2 510,85.5 520,87.7 530,89.8 540,91.7 550,93.5 560,95.1 570,96.6 580,97.9 590,99.1 600,100.2 610,101.1 620,101.9 630,102.5 640,103.1 650,103.6 660,103.9 670,104.2 680,104.3 690,104.4 700,104.5 710,104.5 720,104.4 730,104.3 740,104.2 750,104.0 760,103.8 770,103.6 780,103.3 790,103.1 800,102.8 810,102.6 820,102.3 830,102.1 840,101.8 850,101.6 860,101.4 870,101.2 880,101.0 890,100.8 900,100.6 910,100.5 920,100.3 930,100.2 940,100.1 950,100.0 960,99.9 970,99.8 980,99.8 990,99.7 1000,99.7"/></svg><b class="rider" aria-hidden="true"></b>
+<h1 class="name" style="view-transition-name:motion-lab">Motion Lab</h1>
+<div class="tag"><p>Tune a spring until it feels right, then copy the Compose code.</p><p>A native Android design tool. Presets stay on the device, with no accounts and no network calls.</p><p>Android 8 and later, Kotlin, Jetpack Compose</p><p class="links"><a class="go" href="https://github.com/ShubhamShrivastava26/motion-lab">Motion Lab on GitHub</a></p></div>
+</div></section>
+
+<section class="play"><h2 data-rise>Make it bounce</h2>
+<div class="spring" data-spring><div class="graph"><svg viewBox="0 0 1000 600" preserveAspectRatio="none" role="img" aria-label="The spring's position over time. It rises, passes the target and settles."><line x1="0" x2="1000" y1="150" y2="150"/><polyline points=""/></svg><b aria-hidden="true"></b></div>
+<div class="knobs"><label>Damping <output>0.6</output><input type="range" name="damping" min="0.05" max="1.5" step="0.01" value="0.6"></label><label>Stiffness <output>380</output><input type="range" name="stiffness" min="0" max="1" step="0.005" value="0.383"></label><p role="status">Settles in 522 ms, 9% overshoot</p><pre tabindex="0" aria-label="Compose code"><code>spring(
+    dampingRatio = 0.6f,
+    stiffness = 380f,
+)</code></pre><button type="button" hidden>Play it again</button></div></div>
+<p class="note" style="margin-top:20px">The same maths as the app, redrawn for this page. The stiffness slider uses the app&rsquo;s uneven scale too.</p></section>
+
+<section class="part"><h2 data-rise>Numbers don&rsquo;t bounce</h2><div class="text" data-in>
+<p><code>dampingRatio = 0.6f, stiffness = 380f</code> tells you nothing about how a sheet will feel. The usual way to find out is to change a number, rebuild the app and look again.</p>
+<p>Motion Lab plays it at once on a card, a sheet, a button, a switch or a list, and gives you the code when it feels right.</p></div></section>
+
+<section class="part"><h2 data-rise>Small decisions</h2><div class="text" data-in>
+<h3>Room for the useful values</h3><p>Stiffness runs from 50 to 10,000. On an even slider, everything below 1,000 would sit in the first tenth. This one spreads it out.</p>
+<h3>Calm while you drag</h3><p>The numbers and the graph follow your finger. The preview waits, and plays once when you let go.</p>
+<h3>A graph that tells the truth</h3><p>The curve comes from the same physics Compose uses, solved exactly. Settle time and overshoot come from the same place.</p>
+<h3>Side by side</h3><p>Put two animations next to each other. They start on the same frame and share one graph.</p>
+<h3>Code you would have written</h3><p>If a value matches one of Compose&rsquo;s own names, the code uses the name.</p></div></section>
+
+<a class="next-app f-kit" href="/structuredkit/"><span>Next</span><strong style="view-transition-name:structuredkit">StructuredKit</strong></a>
+<script src="/spring.js?v=8a5dadac" defer></script>
+</main>
+<footer class="end">
+<p class="sign" data-rise>Kumar Shubham</p>
+<p>Kolkata, India</p>
+<ul><li><a href="https://github.com/ShubhamShrivastava26">GitHub</a></li><li><a href="https://www.linkedin.com/in/kumar-shubham-264146185">LinkedIn</a></li><li><a href="https://www.behance.net/shubhxm">Behance</a></li></ul>
+<p>No cookies and no tracking.</p>
+</footer>
+</body>
+</html>

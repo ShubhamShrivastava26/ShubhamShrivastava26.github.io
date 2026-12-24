@@ -1,6 +1,8 @@
 # Kumar Shubham, portfolio
 
-Plain HTML, CSS and one small script. The pages are in `src/pages`, the styles and images in `src/static`.
+Plain HTML, CSS and a few small scripts, with no packages. The pages are in `src/pages`, the drawing for each app in `src/art`, and the styles, scripts and images in `src/static`.
+
+`motion.js` runs everything that moves with the page. With reduced motion it does nothing and every page shows its finished state. The other scripts are the demos on the app pages.
 
 ## Build
 

@@ -1,0 +1,32 @@
+<!--{
+"path":"/motion-lab/","kind":"app","robots":"index",
+"title":"Motion Lab, springs you can feel, by Kumar Shubham",
+"description":"Motion Lab is an Android app for tuning spring and tween animations and copying the Jetpack Compose code."
+}-->
+<section class="top panel p-motion" data-scrub="leave"><div class="inner">
+{{art:motion}}
+<h1 class="name" style="view-transition-name:motion-lab">Motion Lab</h1>
+<div class="tag"><p>Tune a spring until it feels right, then copy the Compose code.</p><p>A native Android design tool. Presets stay on the device, with no accounts and no network calls.</p><p>Android 8 and later, Kotlin, Jetpack Compose</p><p class="links"><a class="go" href="https://github.com/ShubhamShrivastava26/motion-lab">Motion Lab on GitHub</a></p></div>
+</div></section>
+
+<section class="play"><h2 data-rise>Make it bounce</h2>
+<div class="spring" data-spring><div class="graph"><svg viewBox="0 0 1000 600" preserveAspectRatio="none" role="img" aria-label="The spring's position over time. It rises, passes the target and settles."><line x1="0" x2="1000" y1="150" y2="150"/><polyline points=""/></svg><b aria-hidden="true"></b></div>
+<div class="knobs"><label>Damping <output>0.6</output><input type="range" name="damping" min="0.05" max="1.5" step="0.01" value="0.6"></label><label>Stiffness <output>380</output><input type="range" name="stiffness" min="0" max="1" step="0.005" value="0.383"></label><p role="status">Settles in 522 ms, 9% overshoot</p><pre tabindex="0" aria-label="Compose code"><code>spring(
+    dampingRatio = 0.6f,
+    stiffness = 380f,
+)</code></pre><button type="button" hidden>Play it again</button></div></div>
+<p class="note" style="margin-top:20px">The same maths as the app, redrawn for this page. The stiffness slider uses the app&rsquo;s uneven scale too.</p></section>
+
+<section class="part"><h2 data-rise>Numbers don&rsquo;t bounce</h2><div class="text" data-in>
+<p><code>dampingRatio = 0.6f, stiffness = 380f</code> tells you nothing about how a sheet will feel. The usual way to find out is to change a number, rebuild the app and look again.</p>
+<p>Motion Lab plays it at once on a card, a sheet, a button, a switch or a list, and gives you the code when it feels right.</p></div></section>
+
+<section class="part"><h2 data-rise>Small decisions</h2><div class="text" data-in>
+<h3>Room for the useful values</h3><p>Stiffness runs from 50 to 10,000. On an even slider, everything below 1,000 would sit in the first tenth. This one spreads it out.</p>
+<h3>Calm while you drag</h3><p>The numbers and the graph follow your finger. The preview waits, and plays once when you let go.</p>
+<h3>A graph that tells the truth</h3><p>The curve comes from the same physics Compose uses, solved exactly. Settle time and overshoot come from the same place.</p>
+<h3>Side by side</h3><p>Put two animations next to each other. They start on the same frame and share one graph.</p>
+<h3>Code you would have written</h3><p>If a value matches one of Compose&rsquo;s own names, the code uses the name.</p></div></section>
+
+<a class="next-app f-kit" href="/structuredkit/"><span>Next</span><strong style="view-transition-name:structuredkit">StructuredKit</strong></a>
+<script src="{{asset:spring.js}}" defer></script>

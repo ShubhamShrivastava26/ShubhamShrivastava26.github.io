@@ -1,0 +1,34 @@
+<!--{
+"path":"/resilient-recorder/","kind":"app","robots":"index",
+"title":"ResilientRecorder, crash-safe audio in Swift, by Kumar Shubham",
+"description":"ResilientRecorder is a Swift package that records audio in short chunks, so a crash loses at most the chunk being written."
+}-->
+<section class="top panel p-rec" data-scrub="leave"><div class="inner">
+{{art:rec}}
+<h1 class="name" style="view-transition-name:resilient-recorder">Resilient&shy;Recorder</h1>
+<div class="tag"><p>A crash should cost seconds, not the interview.</p><p>A Swift package that records audio in short pieces and finds them again after a crash.</p><p>Swift 6, for iOS 17 and macOS 14, with no dependencies</p><p class="links"><a class="go" href="https://github.com/ShubhamShrivastava26/ResilientRecorder">ResilientRecorder on GitHub</a></p></div>
+</div></section>
+
+<section class="play"><h2 data-rise>Go on, crash it</h2>
+<div class="reel" data-reel aria-hidden="true"></div>
+<div class="controls"><button type="button" hidden>Record</button><p role="status" class="reel-say">Press Record, then pull the plug whenever you like.</p></div>
+<div class="files" aria-hidden="true"></div>
+<p class="note">A drawing of what the package does, sped up. Nothing is recorded, and your microphone is not used. Each block stands for a 15 second chunk.</p></section>
+
+<section class="part"><h2 data-rise>Fifty minutes, gone</h2><div class="text" data-in>
+<p>An app records an hour-long interview into one file. Fifty minutes in, it crashes, or the battery dies. The file won&rsquo;t play, because an .m4a only gets its index when it is closed.</p>
+<p>ResilientRecorder closes a file every few seconds instead. A crash costs, at most, the one being written.</p></div></section>
+
+<section class="part full"><h2 data-rise>The order is the whole trick</h2>
+<ol class="steps" data-in><li style="--k:0"><h3>Close</h3><p>The chunk reaches its length and the file is closed. Only now can it be played.</p></li><li style="--k:1"><h3>Rename</h3><p>It loses the word <code>partial</code>. A finished name means a finished file.</p></li><li style="--k:2"><h3>List</h3><p>Its fingerprint goes into a new copy of the session&rsquo;s list.</p></li><li style="--k:3"><h3>Swap</h3><p>The new list replaces the old one in a single step. You get the old list or the new one, never half.</p></li></ol>
+<p class="note">Every crash point and what is left on disk is written up in <a href="https://github.com/ShubhamShrivastava26/ResilientRecorder/blob/main/Sources/ResilientRecorder/Documentation.docc/HowCrashSafetyWorks.md">How Crash Safety Works</a>.</p></section>
+
+<section class="part"><h2 data-rise>When life interrupts</h2><div class="text" data-in>
+<h3>Phone calls and AirPods</h3><p>When a call, Siri or a headset change gets in the way, the current chunk is saved and recording goes on in a new one.</p>
+<h3>Bad connections</h3><p>An optional part uploads each chunk, waits longer after every failure, and carries on after a relaunch.</p>
+<h3>Tested without a microphone</h3><p>The audio, files and network can all be swapped for fakes. One test leaves a recording half done and checks that every saved chunk is found.</p></div></section>
+
+<section class="part"><h2 data-rise>What it can&rsquo;t do yet</h2><div class="text" data-in><p>It is at version 0.1.0, so the API may still change. It records AAC only, on iOS and macOS only. Lossless chunks are planned for 1.0.</p></div></section>
+
+<a class="next-app f-mesh" href="/mesh-studio/"><span>Next</span><strong style="view-transition-name:mesh-studio">Mesh Studio</strong></a>
+<script src="{{asset:reel.js}}" defer></script>

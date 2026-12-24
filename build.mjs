@@ -19,12 +19,15 @@ const asset = (file) => {
   return `/${file}?v=${hash.slice(0, 8)}`;
 };
 
+// Each app has one drawing, used on the main page and on its own page.
+const withArt = (text) => text.replace(/\{\{art:(\w+)\}\}/g, (_, name) => read(`src/art/${name}.html`).trim());
+
 const layout = read('src/layout.html');
 const addresses = [];
 for (const file of readdirSync('src/pages').filter((name) => name.endsWith('.html'))) {
   const [, head, body] = read(`src/pages/${file}`).match(/^<!--([\s\S]*?)-->([\s\S]*)$/);
   const page = JSON.parse(head);
-  const values = { ...site, ...page, css: asset('site.css'), body };
+  const values = { ...site, ...page, css: asset('site.css'), body: withArt(body) };
   let html = layout;
   // Twice, because a page can use the same values as the layout.
   for (let pass = 0; pass < 2; pass++) {

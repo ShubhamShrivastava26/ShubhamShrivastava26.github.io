@@ -1,0 +1,26 @@
+<!--{
+"path":"/mesh-studio/","kind":"app","robots":"index",
+"title":"Mesh Studio, gradients by hand on iOS, by Kumar Shubham",
+"description":"Mesh Studio is an iOS app for shaping mesh gradients with your fingers and copying the SwiftUI code."
+}-->
+<section class="top panel p-mesh" data-scrub="leave"><div class="inner">
+{{art:mesh}}
+<h1 class="name" style="view-transition-name:mesh-studio">Mesh Studio</h1>
+<div class="tag"><p>Shape a gradient with your fingers, then take the SwiftUI code.</p><p>A native iOS design tool. Fully offline, with no accounts and no third-party packages.</p><p>iOS 18, SwiftUI, Swift 6</p><p class="links"><a class="go" href="https://github.com/ShubhamShrivastava26/mesh-studio">Mesh Studio on GitHub</a></p></div>
+</div></section>
+
+<section class="play"><h2 data-rise>Pull a point</h2>
+<div class="bend mesh" data-mesh="edit"><canvas width="160" height="120" role="img" aria-label="A gradient from pink through orange to pale yellow, with violet in the lower left corner."></canvas></div>
+<p class="note" style="margin-top:20px">This is the app&rsquo;s Sunrise starter, with its real points, colours and rules, redrawn for the browser. You can use the arrow keys too.</p></section>
+
+<section class="part"><div class="phone" data-scrub><img src="/img/mesh-720.webp" srcset="/img/mesh-400.webp 400w, /img/mesh-720.webp 720w" sizes="(max-width: 760px) 78vw, 400px" width="720" height="1565" loading="lazy" alt="Mesh Studio on an iPhone simulator: a pink, orange and violet gradient with round handles to drag, and tools for size, colour, animation, preview and export."></div>
+<div class="text" data-in>
+<h3>It can&rsquo;t tear</h3><p>Corners are pinned. Side points only slide along their side. No point can pass its neighbour. Try it above: whatever you do, the gradient fills its frame.</p>
+<h3>Change the grid, keep the design</h3><p>Going from 3&times;3 to 4&times;4 doesn&rsquo;t start you over. Each new point takes its place and colour from the old mesh.</p>
+<h3>One drag, one undo</h3><p>A whole gesture is one step back, not two hundred.</p>
+<h3>What you see is what you ship</h3><p>The exported view uses the same animation maths as the preview, so it moves the same way. It also stops when Reduce Motion is on.</p>
+<h3>Code worth keeping</h3><p>A mesh called &ldquo;grape soda&rdquo; becomes <code>GrapeSodaMesh</code>, with one row of points on each line and the hex code beside every colour.</p>
+<h3>Not only for eyes</h3><p>With VoiceOver, every point says its row, its column, its colour, and whether it can move.</p></div></section>
+
+<a class="next-app f-pal" href="/palette-lab/"><span>Next</span><strong style="view-transition-name:palette-lab">Palette Lab</strong></a>
+<script src="{{asset:mesh.js}}" defer></script>

@@ -3,59 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StructuredKit case study, Kumar Shubham</title>
+<title>StructuredKit, a Dart package by Kumar Shubham</title>
 <meta name="description" content="How StructuredKit, a Dart package, gets typed values from language models: why it rejects instead of guessing, and what the benchmark did and did not show.">
 <meta name="robots" content="index">
 <link rel="canonical" href="https://shubhamshrivastava26.github.io/structuredkit/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kumar Shubham">
-<meta property="og:title" content="StructuredKit case study, Kumar Shubham">
+<meta property="og:title" content="StructuredKit, a Dart package by Kumar Shubham">
 <meta property="og:description" content="How StructuredKit, a Dart package, gets typed values from language models: why it rejects instead of guessing, and what the benchmark did and did not show.">
 <meta property="og:url" content="https://shubhamshrivastava26.github.io/structuredkit/">
 <meta property="og:image" content="https://shubhamshrivastava26.github.io/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Kumar Shubham. Apps, drawn and built by one hand.">
+<meta property="og:image:alt" content="Kumar Shubham. I build apps with a poster maker's eye.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#dededc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=42533a47">
+<link rel="stylesheet" href="/site.css?v=cf2b5e69">
+<script src="/motion.js?v=0ac51c0b" defer></script>
 </head>
-<body class="case">
+<body class="app">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-<a class="me" href="/">Kumar Shubham</a>
+<a class="me" href="/"><i aria-hidden="true"></i>Kumar Shubham</a>
 <nav aria-label="Main"><a href="/#work">Work</a><a href="/#skills">Skills</a><a href="/#posters">Posters</a><a href="/#contact">Contact</a></nav>
 </header>
 <main id="main" tabindex="-1">
-<section class="case-top">
-<h1>Reject,<br>don&rsquo;t guess.</h1>
-<div><p class="lead">StructuredKit is a Dart package that asks a language model for a typed value and shows it while it arrives. I designed it, wrote it and published it on pub.dev.</p>
-<p class="links"><a class="go" href="https://pub.dev/packages/structured_kit">StructuredKit on pub.dev</a><a href="https://github.com/ShubhamShrivastava26/structured_kit">Code on GitHub</a><a href="/#work">Play the replay</a></p>
-<figure class="mark-block"><p><span>Roll the dough into</span> <b>6"</b> <span>rounds.</span></p><figcaption>A model wrote this inside a text field. Is that mark six inches, or the end of the text?</figcaption></figure></div>
+<section class="top panel p-kit" data-scrub="leave"><div class="inner">
+<p class="art inch" aria-hidden="true"><b>6</b><b>"</b></p>
+<h1 class="name" style="view-transition-name:structuredkit">StructuredKit</h1>
+<div class="tag"><p>When a language model gets it wrong, the app should say so.</p><p>A Dart package that asks a model for a typed value and shows each field while it arrives. I designed it, wrote it and published it on pub.dev.</p><p class="links"><a class="go" href="https://pub.dev/packages/structured_kit">StructuredKit on pub.dev</a><a href="https://github.com/ShubhamShrivastava26/structured_kit">Code on GitHub</a></p></div>
+</div></section>
+
+<section class="play" id="replay"><h2 data-rise>One quote mark breaks the reply</h2>
+<figure class="demo" data-src="/replay.json?v=df0e6b47">
+<div class="demo-bar">
+<p class="demo-status" role="status">Rejected. The package asks again.</p>
+<button type="button" hidden>Play from the start</button>
+</div>
+<div class="demo-panes">
+<dl class="card">
+<div data-f="t" class="ok"><dt>Title</dt><dd>Dal Makhani</dd></div>
+<div data-f="m" class="ok"><dt>Minutes</dt><dd>28 min</dd></div>
+<div data-f="l" class="ok"><dt>Level</dt><dd>easy</dd></div>
+<div data-f="s"><dt>Steps</dt><dd><span>Whisk everything together in a bowl.</span><span>Mash half of it with the back of a spoon.</span><span>Roll the dough into 6</span></dd></div>
+<div data-f="n" class="wait"><dt>Note</dt><dd><i>waiting</i></dd></div>
+</dl>
+<div class="raw"><p>What the model wrote</p>
+<pre tabindex="0" aria-label="The raw reply"><code>{"title":"Dal Makhani","minutes":28,"level":"easy","steps":["Whisk everything together in a bowl.","Mash half of it with the back of a spoon.","Roll the dough into 6<mark>"</mark> rounds."],"note":"It's not meant to be spicy."}</code></pre></div>
+<div class="why"><p><strong>steps[2]: unescaped quote inside the string</strong></p><p>Does that quote end the text, or does it mean inches? The package won&rsquo;t guess.</p></div>
+</div>
+<figcaption>This is a replay, not a live model. granite4.1:3b wrote both replies on 23 December 2026, and they are <a href="https://github.com/ShubhamShrivastava26/structured_kit/blob/main/example/assets/replies/retry.json">saved in the repository</a>. The steps shown are the ones the package reported.</figcaption>
+</figure>
 </section>
 
-<section class="part"><h2>The problem</h2>
-<div class="text">
+<section class="part"><h2 data-rise>The problem</h2>
+<div class="text" data-in>
 <p>A language model answers in text. An app needs a title, a number, a list. The usual bridge is to ask for JSON and read it with Dart&rsquo;s <code>jsonDecode</code>, which has two problems.</p>
 <p>It needs the whole reply, so people look at an empty screen until the last character arrives. And it stops at the first mistake. Small models wrap their JSON in code marks, leave out a field, or put a quote where it breaks everything.</p>
 <p>I wanted an app to show each part as soon as it was known, and to be honest about the parts that weren&rsquo;t.</p>
 </div></section>
 
-<section class="part"><h2>The main decision</h2>
-<div class="text">
+<section class="part"><h2 data-rise>Reject, don&rsquo;t guess</h2>
+<div class="text" data-in>
 <p>A wrong value that was quietly repaired looks exactly like a right one. If the package guesses badly, nobody notices. So there is one rule: a mistake is repaired only if it can mean one thing, and every repair is reported. Anything else is rejected, and the model is asked again with a list of what was wrong.</p></div>
-<div class="sides"><div><h3>One meaning: repaired</h3><ul><li>Code marks or other text around the object</li><li>Commas at the end, and comments</li><li>Single quotes, curly quotes, keys with no quotes</li><li>True, False and None</li><li>Raw line breaks inside text</li></ul></div>
+<div class="sides" data-in><div><h3>One meaning: repaired</h3><ul><li>Code marks or other text around the object</li><li>Commas at the end, and comments</li><li>Single quotes, curly quotes, keys with no quotes</li><li>True, False and None</li><li>Raw line breaks inside text</li></ul></div>
 <div><h3>More than one: rejected</h3><ul><li>A missing comma, or a stray quote inside text</li><li>A wrong type, such as &ldquo;25&rdquo; for a number</li><li>A missing field, or one nobody asked for</li><li>A reply that was cut off</li></ul></div></div>
-<div class="text"><p>This has a cost. In the benchmark, json_repair_flutter accepted 228 of 360 replies and StructuredKit accepted 224 before any retry. But 109 of the 228 had every field right, against 115 of the 224. I would rather ask twice than show something false. The full reasoning is in <a href="https://github.com/ShubhamShrivastava26/structured_kit/blob/main/doc/how-it-works.md#why-it-does-not-guess">how it works</a>.</p></div>
+<div class="text" data-in><p>This has a cost. In the benchmark, json_repair_flutter accepted 228 of 360 replies and StructuredKit accepted 224 before any retry. But 109 of the 228 had every field right, against 115 of the 224. I would rather ask twice than show something false. The full reasoning is in <a href="https://github.com/ShubhamShrivastava26/structured_kit/blob/main/doc/how-it-works.md#why-it-does-not-guess">how it works</a>.</p></div>
 </section>
 
-<section class="part full"><h2>Designing the wait</h2>
-<div class="shots"><picture><source srcset="/img/structuredkit-dark-480.webp" media="(prefers-color-scheme: dark)"><img src="/img/structuredkit-light-480.webp" width="480" height="1043" loading="lazy" alt="The example app on an iOS simulator. A finished soup recipe says Done, with 2 repairs, and the raw reply below marks the code fence that was removed."></picture></div>
-<div class="text">
+<section class="part"><h2 data-rise>Designing the wait</h2>
+<div class="text" data-in>
 <p>The package comes with <a href="https://github.com/ShubhamShrivastava26/structured_kit/tree/main/example">an example app</a>: one recipe card that fills in from saved replies. It is where I worked out how a half-finished answer should look.</p>
 <h3>The card never jumps in from nothing</h3><p>All five fields are there from the start, as soft blocks. People can see what is coming before it comes.</p>
 <h3>Numbers arrive whole</h3><p>Text can grow word by word, but 56 must never appear as 5 first. Numbers and choices stay hidden until they are finished.</p>
@@ -65,9 +86,9 @@
 <h3>It works by ear, and without motion</h3><p>Screen readers get one item for each field, and hear when the state changes. If someone has asked for less movement, the animations are off.</p>
 </div></section>
 
-<section class="part"><h2>What the benchmark showed</h2>
-<div class="text"><p>Three small models each answered 120 prompts in two ways: with the schema only described in the prompt, and with the model&rsquo;s own schema mode. The repair rules were frozen before these replies were scored. The results were less flattering than I hoped, and more useful.</p></div>
-<div class="wide"><table><caption>Valid replies out of 360, with the schema only in the prompt</caption>
+<section class="part full"><h2 data-rise>What the benchmark showed</h2>
+<div class="text" data-in><p>Three small models each answered 120 prompts in two ways: with the schema only described in the prompt, and with the model&rsquo;s own schema mode. The repair rules were frozen before these replies were scored. The results were less flattering than I hoped, and more useful.</p></div>
+<div class="wide"><table data-in><caption>Valid replies out of 360, with the schema only in the prompt</caption>
 <thead><tr><th scope="col">Read with</th><th scope="col">Valid</th><th scope="col">0 to 360</th></tr></thead><tbody>
 <tr><th scope="row">jsonDecode</th><td class="n">170</td><td><span class="track"><b style="width:47.2%"></b></span></td></tr>
 <tr><th scope="row">jsonDecode, extra text removed</th><td class="n">224</td><td><span class="track"><b style="width:62.2%"></b></span></td></tr>
@@ -78,27 +99,30 @@
 <tr><th scope="row">json_repair_flutter 2.0.2</th><td class="n">228</td><td><span class="track"><b style="width:63.3%"></b></span></td></tr>
 </tbody></table></div>
 <p class="note">Only StructuredKit was given a retry here. Every figure is from <a href="https://github.com/ShubhamShrivastava26/structured_kit/blob/main/benchmark/results/held_back.md">the saved results</a>, which also have each model on its own and the 95% ranges. <a href="https://github.com/ShubhamShrivastava26/structured_kit/blob/main/benchmark/README.md">How it was measured</a>.</p>
-<div class="text">
+<div class="text" data-in>
 <h3>Repair is not the reason to use it</h3><p>On these models, repair added nothing beyond removing the text around the JSON. Two other packages read exactly as many replies, and one read a few more.</p>
 <h3>Use schema mode if the model has it</h3><p>With schema mode on, all 360 replies were valid, whichever tool read them. It is the package&rsquo;s default.</p>
 <h3>Valid is not the same as correct</h3><p>Of those 360 valid replies, only 141 had every field right. The shape can be perfect and the facts wrong, so an app still has to check the values that matter.</p>
 <p>What is left is what I would choose it for: typed fields while the reply arrives, no code generation, a clear reason for every rejection, and one retry that uses it.</p>
 </div></section>
 
-<section class="part"><h2>Where it has not been tried</h2>
-<div class="text"><p>I ran it with models in Ollama, on an iOS simulator and on an Android emulator. It has not run on a real phone.</p>
+<section class="part"><h2 data-rise>Where it has not been tried</h2>
+<div class="text" data-in><p>I ran it with models in Ollama, on an iOS simulator and on an Android emulator. It has not run on a real phone.</p>
 <p>The adapters for Anthropic and Gemini were built from their documentation and have not been tried with the real services. The OpenAI-style adapter works with Ollama, but has not been tried with OpenAI itself. <a href="https://github.com/ShubhamShrivastava26/structured_kit#connect-a-model">The README says the same</a>.</p></div></section>
 
-<section class="part"><h2>What I would do next</h2>
-<div class="text">
+<section class="part"><h2 data-rise>What I would do next</h2>
+<div class="text" data-in>
 <h3>Put it on real phones</h3><p>The example app can connect to a model that runs on the device. I want to see how the waiting feels at the speed of a real phone.</p>
 <h3>Test the other three services</h3><p>Real replies from OpenAI, Anthropic and Gemini should replace the ones I took from documentation.</p>
 <h3>Measure more than small models</h3><p>All three models in the benchmark are small. Larger ones may fail in different ways, or not at all.</p>
 </div></section>
-<section class="case-end"><a class="go" href="/#skills">See what else I can do</a></section>
+
+<a class="next-app f-fetch" href="/fetchbox/"><span>Next</span><strong style="view-transition-name:fetchbox">Fetchbox</strong></a>
+<script src="/replay.js?v=988b0828" defer></script>
 </main>
 <footer class="end">
-<p>Kumar Shubham, Kolkata, India</p>
+<p class="sign" data-rise>Kumar Shubham</p>
+<p>Kolkata, India</p>
 <ul><li><a href="https://github.com/ShubhamShrivastava26">GitHub</a></li><li><a href="https://www.linkedin.com/in/kumar-shubham-264146185">LinkedIn</a></li><li><a href="https://www.behance.net/shubhxm">Behance</a></li></ul>
 <p>No cookies and no tracking.</p>
 </footer>

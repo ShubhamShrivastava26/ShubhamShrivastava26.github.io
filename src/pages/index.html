@@ -1,112 +1,69 @@
 <!--{
 "path":"/","kind":"home","robots":"index",
 "title":"Kumar Shubham, mobile developer and designer",
-"description":"Kumar Shubham designs and builds mobile apps for iOS, Android and Flutter, from the first sketch to the app stores. Based in Kolkata, India."
+"description":"Kumar Shubham builds apps for iOS, Android and Flutter with a poster maker's eye. Based in Kolkata, India."
 }-->
-<section class="hero">
-<h1><span>Apps, drawn</span> <span>and built by</span> <span>one hand.</span></h1>
+<section class="hero" data-scrub="leave">
+<h1><span class="line"><span>I build apps</span></span> <span class="line"><span>with a poster</span></span> <span class="line"><span>maker&rsquo;s eye.</span></span></h1>
 <div class="hero-say">
-<p>Kumar Shubham is a mobile developer who also designs, based in Kolkata, India. Over five years of taking products from first sketch to the app stores, on iOS, Android and Flutter.</p>
+<p>Kumar Shubham is a mobile developer in Kolkata, India. Over five years of taking products from first sketch to the app stores, on iOS, Android and Flutter.</p>
 <a class="go" href="#work">See the work</a>
 </div>
 <div class="block"><img src="/img/kumar-958.webp" srcset="/img/kumar-520.webp 520w, /img/kumar-958.webp 958w" sizes="(max-width: 1000px) 60vw, 34vw" width="958" height="1080" fetchpriority="high" alt="Kumar Shubham, with dark curly hair and thick-framed glasses, looking at the camera."></div>
 </section>
 
-<section class="kit" id="work" aria-labelledby="kit-title">
-<div class="kit-say">
-<h2 id="kit-title">StructuredKit</h2>
-<p class="lead">When a language model gets it wrong, the app should say so.</p>
-<p>StructuredKit is a Dart package. It asks a model for a typed value, and shows each field while it arrives. If a mistake could mean two things, it doesn&rsquo;t pick one. It rejects the reply, gives the reason, and asks again.</p>
-<p class="links"><a class="go" href="/structuredkit/">Read the case study</a> <a href="https://github.com/ShubhamShrivastava26/structured_kit">GitHub</a> <a href="https://pub.dev/packages/structured_kit">pub.dev</a></p>
-</div>
-<figure class="demo" data-src="{{asset:replay.json}}">
-<div class="demo-bar">
-<p class="demo-status" role="status">Rejected. The package asks again.</p>
-<button type="button" hidden>Play from the start</button>
-</div>
-<div class="demo-panes">
-<dl class="card">
-<div data-f="t" class="ok"><dt>Title</dt><dd>Dal Makhani</dd></div>
-<div data-f="m" class="ok"><dt>Minutes</dt><dd>28 min</dd></div>
-<div data-f="l" class="ok"><dt>Level</dt><dd>easy</dd></div>
-<div data-f="s"><dt>Steps</dt><dd><span>Whisk everything together in a bowl.</span><span>Mash half of it with the back of a spoon.</span><span>Roll the dough into 6</span></dd></div>
-<div data-f="n" class="wait"><dt>Note</dt><dd><i>waiting</i></dd></div>
-</dl>
-<div class="raw"><p>What the model wrote</p>
-<pre tabindex="0" aria-label="The raw reply"><code>{"title":"Dal Makhani","minutes":28,"level":"easy","steps":["Whisk everything together in a bowl.","Mash half of it with the back of a spoon.","Roll the dough into 6<mark>"</mark> rounds."],"note":"It's not meant to be spicy."}</code></pre></div>
-<div class="why"><p><strong>steps[2]: unescaped quote inside the string</strong></p><p>Does that quote end the text, or does it mean inches? The package won&rsquo;t guess.</p></div>
-</div>
-<figcaption>This is a replay, not a live model. granite4.1:3b wrote both replies on 23 December 2026, and they are <a href="https://github.com/ShubhamShrivastava26/structured_kit/blob/main/example/assets/replies/retry.json">saved in the repository</a>. The steps shown are the ones the package reported.</figcaption>
-</figure>
+<section class="work" id="work" aria-label="Apps and packages">
+<article class="panel p-kit"><div class="inner">
+{{art:kit}}
+<h2 class="name" style="view-transition-name:structuredkit">StructuredKit</h2>
+<div class="tag"><p>When a language model gets it wrong, the app should say so.</p><p class="kind-of">Dart package, on pub.dev</p><a class="go" href="/structuredkit/">Open StructuredKit</a></div>
+</div></article>
+<article class="panel p-fetch"><div class="inner">
+{{art:fetch}}
+<h2 class="name" style="view-transition-name:fetchbox">Fetchbox</h2>
+<div class="tag"><p>An API client that works on a phone.</p><p class="kind-of">Flutter, for iOS and Android</p><a class="go" href="/fetchbox/">Open Fetchbox</a></div>
+</div></article>
+<article class="panel p-rec"><div class="inner">
+{{art:rec}}
+<h2 class="name" style="view-transition-name:resilient-recorder">Resilient&shy;Recorder</h2>
+<div class="tag"><p>A crash should cost seconds, not the interview.</p><p class="kind-of">Swift package, for iOS and macOS</p><a class="go" href="/resilient-recorder/">Open ResilientRecorder</a></div>
+</div></article>
+<article class="panel p-mesh"><div class="inner">
+{{art:mesh}}
+<h2 class="name" style="view-transition-name:mesh-studio">Mesh Studio</h2>
+<div class="tag"><p>Shape a gradient with your fingers, then take the SwiftUI code.</p><p class="kind-of">iOS, SwiftUI</p><a class="go" href="/mesh-studio/">Open Mesh Studio</a></div>
+</div></article>
+<article class="panel p-pal"><div class="inner">
+{{art:pal}}
+<h2 class="name" style="view-transition-name:palette-lab">Palette Lab</h2>
+<div class="tag"><p>Turn a photo into colours, and see which pairs people can read.</p><p class="kind-of">iOS, Android and web, Flutter</p><a class="go" href="/palette-lab/">Open Palette Lab</a></div>
+</div></article>
+<article class="panel p-motion"><div class="inner">
+{{art:motion}}
+<h2 class="name" style="view-transition-name:motion-lab">Motion Lab</h2>
+<div class="tag"><p>Tune a spring until it feels right, then copy the Compose code.</p><p class="kind-of">Android, Jetpack Compose</p><a class="go" href="/motion-lab/">Open Motion Lab</a></div>
+</div></article>
 </section>
 
-<section class="fetch" aria-labelledby="fetch-title">
-<div class="fetch-say">
-<h2 id="fetch-title">Fetchbox</h2>
-<p class="lead">An API client that works on a phone.</p>
-<p>Build a request, send it, and read the answer as a tree that stays smooth at several megabytes. It has no account and no analytics. On a laptop, its reader gets through a 5.3 MB file with 540,000 values in <a href="https://github.com/ShubhamShrivastava26/fetchbox#engineering-highlights">about 170 ms</a>.</p>
-<p class="kind-of">Flutter, for iOS and Android</p>
-<p class="links"><a class="go" href="https://github.com/ShubhamShrivastava26/fetchbox">Fetchbox on GitHub</a></p>
-</div>
-<div class="fetch-shots">
-<picture><source srcset="/img/fetchbox-home-dark-400.webp" media="(prefers-color-scheme: dark)"><img src="/img/fetchbox-home-light-400.webp" width="400" height="869" loading="lazy" alt="Fetchbox home screen, with pinned requests and collections."></picture>
-<picture><source srcset="/img/fetchbox-response-dark-400.webp" media="(prefers-color-scheme: dark)"><img src="/img/fetchbox-response-light-400.webp" width="400" height="869" loading="lazy" alt="Fetchbox showing a one-megabyte response as a tree, with a search match marked."></picture>
-</div>
-</section>
-
-<section class="rec" aria-labelledby="rec-title">
-<h2 id="rec-title">Resilient&shy;Recorder</h2>
-<div class="rec-draw" role="img" aria-label="Two recordings that crash near the end. As one file, the whole recording is lost. In short chunks, only the last chunk is lost.">
-<p>One file. The app crashes, and all of it is gone.</p><div class="tape"><b class="lost"></b></div>
-<p>Short chunks. Only the one being written is gone.</p><div class="tape"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b class="lost"></b></div>
-</div>
-<div class="rec-say">
-<p class="lead">A crash should cost seconds, not the interview.</p>
-<div><p>A Swift package that records audio in short pieces and keeps a list of the finished ones. After a crash or a flat battery, the next launch finds the recording and puts it back together.</p>
-<p class="kind-of">Swift 6, for iOS and macOS, with no dependencies</p>
-<p class="links"><a class="go" href="https://github.com/ShubhamShrivastava26/ResilientRecorder">ResilientRecorder on GitHub</a></p></div>
-</div>
-</section>
-
-<section class="trio" aria-labelledby="trio-title">
-<h2 id="trio-title">Three small tools for people who design in&nbsp;code</h2>
-<div class="tools">
-<article class="t-mesh">
-<img src="/img/mesh-720.webp" srcset="/img/mesh-400.webp 400w, /img/mesh-720.webp 720w" sizes="(max-width: 760px) 78vw, 30vw" width="720" height="1565" loading="lazy" alt="Mesh Studio: a pink, orange and violet gradient with round handles to drag.">
-<h3>Mesh Studio</h3><p>Shape a gradient with your fingers, then take the SwiftUI code.</p><p class="kind-of">iOS, SwiftUI</p>
-<a class="go" href="https://github.com/ShubhamShrivastava26/mesh-studio">Mesh Studio on GitHub</a>
-</article>
-<article class="t-pal">
-<div class="swatches" role="img" aria-label="Sunset, a sample palette from Palette Lab: dark violet, plum, red, orange and pale yellow."><b style="background:#2b1b3d;color:#fcd581">Aa <span>11.28</span></b><b style="background:#6b2d5c;color:#fcd581">Aa <span>6.95</span></b><b style="background:#c8475b;color:#2b1b3d">Aa <span>3.40</span></b><b style="background:#f08a4b;color:#2b1b3d">Aa <span>6.36</span></b><b style="background:#fcd581;color:#2b1b3d">Aa <span>11.28</span></b></div>
-<h3>Palette Lab</h3><p>Turn a photo into colours, and see which pairs people can read.</p><p class="kind-of">iOS, Android and web, Flutter</p>
-<a class="go" href="https://github.com/ShubhamShrivastava26/palette-lab">Palette Lab on GitHub</a>
-</article>
-<article class="t-motion">
-<img src="/img/motion-400.webp" srcset="/img/motion-400.webp 400w, /img/motion-720.webp 720w" sizes="(max-width: 760px) 90vw, 32vw" width="720" height="960" loading="lazy" alt="Motion Lab on an Android emulator: a sample card, and the curve of its spring. It settles in 522 ms with 9% overshoot.">
-<h3>Motion Lab</h3><p>Tune a spring until it feels right, then copy the Compose code.</p><p class="kind-of">Android, Jetpack Compose</p>
-<a class="go" href="https://github.com/ShubhamShrivastava26/motion-lab">Motion Lab on GitHub</a>
-</article>
-</div>
-<p class="next"><strong>There is more on the way.</strong> <a href="https://github.com/ShubhamShrivastava26/pocketRAG">pocketRAG</a>, a new set of Dart and Flutter packages, has just been started.</p>
+<section class="more" data-scrub>
+<h2><span>There is more on the way.</span></h2>
+<p><a class="go" href="https://github.com/ShubhamShrivastava26/pocketRAG">pocketRAG</a>, a new set of Dart and Flutter packages, has just been started.</p>
 </section>
 
 <section class="how" id="how" aria-labelledby="how-title">
-<h2 id="how-title">How I design and build</h2>
+<h2 id="how-title" data-rise>How I design and build</h2>
 <ol>
-<li><h3>Show nothing until it&rsquo;s true.</h3><p>A model writes 56 as a 5, then a 6. For a moment the screen could say 5 minutes. In StructuredKit the number stays a blank block until the model has finished it.</p>
+<li data-in><h3>Show nothing until it&rsquo;s true.</h3><p>A model writes 56 as a 5, then a 6. For a moment the screen could say 5 minutes. In StructuredKit the number stays a blank block until the model has finished it.</p>
 <div class="how-draw num" role="img" aria-label="While the model has written only 5, the app shows a blank block. Once the number is finished, the app shows 56 min."><p><code>"minutes": 5</code><i></i></p><p><code>"minutes": 56,</code><span>56 min</span></p></div></li>
-<li><h3>Give the useful range the room.</h3><p>Spring stiffness in Motion Lab runs from 50 to 10,000, but most of the useful values are low. An even slider squeezes them into the first tenth. This one spreads them out.</p>
+<li data-in><h3>Give the useful range the room.</h3><p>Spring stiffness in Motion Lab runs from 50 to 10,000, but most of the useful values are low. An even slider squeezes them into the first tenth. This one spreads them out.</p>
 <div class="how-draw slide" role="img" aria-label="On an even slider, the values 50, 380 and 1,400 are crowded at the left. On Motion Lab's slider they are spread across it."><p>Even</p><div><b style="left:0"></b><b style="left:3.3%"></b><b style="left:13.6%"></b><b style="left:100%"></b></div><p>Motion Lab</p><div class="log"><b style="left:0"><span>50</span></b><b style="left:38.3%"><span>380</span></b><b style="left:62.9%"><span>1,400</span></b><b style="left:100%"><span>10,000</span></b></div></div></li>
-<li><h3>Make calm part of the build.</h3><p>Fetchbox animations last 150 to 250 ms, and each one shows that something changed. With Reduce Motion on, screens change at once. A test checks that, so it can&rsquo;t quietly break.</p>
+<li data-in><h3>Make calm part of the build.</h3><p>Fetchbox animations last 150 to 250 ms, and each one shows that something changed. With Reduce Motion on, screens change at once. A test checks that, so it can&rsquo;t quietly break.</p>
 <div class="how-draw calm" role="img" aria-label="Normal: 150 to 250 milliseconds. Reduce Motion: no time at all."><p>Normal<span>150 to 250 ms</span></p><div><b></b></div><p>Reduce Motion<span>0 ms</span></p><div class="zero"><b></b></div></div></li>
 </ol>
 </section>
 
 <section class="skills" id="skills" aria-labelledby="skills-title">
-<div class="skills-top">
-<h2 id="skills-title">Ask me for an app that can</h2>
-<img src="/img/kumar-two-716.webp" srcset="/img/kumar-two-480.webp 480w, /img/kumar-two-716.webp 716w" sizes="(max-width: 760px) 70vw, 30vw" width="716" height="930" loading="lazy" alt="Kumar Shubham in a zipped jacket, facing the camera in low sun.">
-</div>
+<h2 id="skills-title" data-rise>Ask me for an app that can</h2>
 <ul class="can">
 <li><strong>keep recording</strong><span>AVAudioEngine, Swift actors, background audio</span></li>
 <li><strong>think without the cloud</strong><span>Core ML, Apple Foundation Models, Speech</span></li>
@@ -123,22 +80,22 @@
 </section>
 
 <section class="posters" id="posters" aria-labelledby="posters-title">
-<div class="posters-say"><h2 id="posters-title">Posters, for the love of&nbsp;type</h2>
+<div class="posters-say"><h2 id="posters-title" data-rise>Posters, for the love of&nbsp;type</h2>
 <p>Developer first, but I make these too. The orange block on this page came from here.</p>
 <a class="go" href="{{behance}}">More on Behance</a></div>
-<div class="hang">
-<img class="p1" src="/img/poster-no-skip-800.webp" srcset="/img/poster-no-skip-400.webp 400w, /img/poster-no-skip-800.webp 800w" sizes="(max-width: 760px) 90vw, 46vw" width="800" height="1000" loading="lazy" alt="Poster: a classical bust with its eyes covered, an orange block, and the words New Era and No Skip in heavy black type.">
-<img class="p2" src="/img/poster-aesthetics-800.webp" srcset="/img/poster-aesthetics-400.webp 400w, /img/poster-aesthetics-800.webp 800w" sizes="(max-width: 760px) 44vw, 22vw" width="800" height="1731" loading="lazy" alt="Poster: thin white capitals running off a black page, with orange and white blocks.">
-<img class="p3" src="/img/poster-iceberg-800.webp" srcset="/img/poster-iceberg-400.webp 400w, /img/poster-iceberg-800.webp 800w" sizes="(max-width: 760px) 44vw, 22vw" width="800" height="1731" loading="lazy" alt="Poster: the word Iceberg in a red band above towers rising out of fog.">
-<img class="p4" src="/img/poster-twenty-six-800.webp" srcset="/img/poster-twenty-six-400.webp 400w, /img/poster-twenty-six-800.webp 800w" sizes="(max-width: 760px) 44vw, 30vw" width="800" height="1131" loading="lazy" alt="Poster: the date 26.05 in heavy white figures on black, with a thin red arrow.">
-<img class="p5" src="/img/poster-things-fall-apart-800.webp" srcset="/img/poster-things-fall-apart-400.webp 400w, /img/poster-things-fall-apart-800.webp 800w" sizes="(max-width: 760px) 44vw, 22vw" width="800" height="1732" loading="lazy" alt="Poster: the words Things Fall Apart above a figure with an umbrella in a wet square, crossed by a red arc.">
-<img class="p6" src="/img/poster-cement-shoes-800.webp" srcset="/img/poster-cement-shoes-400.webp 400w, /img/poster-cement-shoes-800.webp 800w" sizes="(max-width: 760px) 90vw, 38vw" width="800" height="1000" loading="lazy" alt="Poster: the words Cement Shoes set sideways beside a dark photograph of a vaulted ceiling, with a red block.">
+<div class="hang" data-scrub="drift">
+<img class="p1" src="/img/poster-no-skip-800.webp" srcset="/img/poster-no-skip-400.webp 400w, /img/poster-no-skip-800.webp 800w" sizes="(max-width: 760px) 70vw, 36vw" width="800" height="1000" loading="lazy" alt="Poster: a classical bust with its eyes covered, an orange block, and the words New Era and No Skip in heavy black type.">
+<img class="p2" src="/img/poster-aesthetics-800.webp" srcset="/img/poster-aesthetics-400.webp 400w, /img/poster-aesthetics-800.webp 800w" sizes="(max-width: 760px) 70vw, 36vw" width="800" height="1731" loading="lazy" alt="Poster: thin white capitals running off a black page, with orange and white blocks.">
+<img class="p3" src="/img/poster-iceberg-800.webp" srcset="/img/poster-iceberg-400.webp 400w, /img/poster-iceberg-800.webp 800w" sizes="(max-width: 760px) 70vw, 36vw" width="800" height="1731" loading="lazy" alt="Poster: the word Iceberg in a red band above towers rising out of fog.">
+<img class="p4" src="/img/poster-twenty-six-800.webp" srcset="/img/poster-twenty-six-400.webp 400w, /img/poster-twenty-six-800.webp 800w" sizes="(max-width: 760px) 70vw, 36vw" width="800" height="1131" loading="lazy" alt="Poster: the date 26.05 in heavy white figures on black, with a thin red arrow.">
+<img class="p5" src="/img/poster-things-fall-apart-800.webp" srcset="/img/poster-things-fall-apart-400.webp 400w, /img/poster-things-fall-apart-800.webp 800w" sizes="(max-width: 760px) 70vw, 36vw" width="800" height="1732" loading="lazy" alt="Poster: the words Things Fall Apart above a figure with an umbrella in a wet square, crossed by a red arc.">
+<img class="p6" src="/img/poster-cement-shoes-800.webp" srcset="/img/poster-cement-shoes-400.webp 400w, /img/poster-cement-shoes-800.webp 800w" sizes="(max-width: 760px) 70vw, 36vw" width="800" height="1000" loading="lazy" alt="Poster: the words Cement Shoes set sideways beside a dark photograph of a vaulted ceiling, with a red block.">
 </div>
 </section>
 
-<section class="contact" id="contact" aria-labelledby="contact-title">
-<h2 id="contact-title">Have something to&nbsp;build?</h2>
+<section class="contact" id="contact" aria-labelledby="contact-title" data-scrub="grow">
+<h2 id="contact-title" data-rise>Have something to&nbsp;build?</h2>
 <div><p>I&rsquo;m open to mobile roles in India, on site, hybrid or remote, and to remote roles anywhere else.</p>
-<a class="mail" href="mailto:{{email}}">Email me<span>{{email}}</span></a></div>
+<div class="write"><a class="mail" href="mailto:{{email}}">Email me<span>{{email}}</span></a><button type="button" class="copy" data-copy="{{email}}" hidden>Copy address</button></div></div>
 </section>
-<script src="{{asset:replay.js}}" defer></script>
+<script src="{{asset:mesh.js}}" defer></script>
