@@ -1,0 +1,5 @@
+.DS_Store
+.claude/
+_inbox/
+_directions/
+node_modules/

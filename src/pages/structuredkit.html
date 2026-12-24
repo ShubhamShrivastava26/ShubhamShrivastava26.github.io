@@ -1,0 +1,70 @@
+<!--{
+"path":"/structuredkit/","kind":"case","robots":"index",
+"title":"StructuredKit case study, Kumar Shubham",
+"description":"How StructuredKit, a Dart package, gets typed values from language models: why it rejects instead of guessing, and what the benchmark did and did not show."
+}-->
+<section class="case-top">
+<h1>Reject,<br>don&rsquo;t guess.</h1>
+<div><p class="lead">StructuredKit is a Dart package that asks a language model for a typed value and shows it while it arrives. I designed it, wrote it and published it on pub.dev.</p>
+<p class="links"><a class="go" href="https://pub.dev/packages/structured_kit">StructuredKit on pub.dev</a><a href="https://github.com/ShubhamShrivastava26/structured_kit">Code on GitHub</a><a href="/#work">Play the replay</a></p>
+<figure class="mark-block"><p><span>Roll the dough into</span> <b>6"</b> <span>rounds.</span></p><figcaption>A model wrote this inside a text field. Is that mark six inches, or the end of the text?</figcaption></figure></div>
+</section>
+
+<section class="part"><h2>The problem</h2>
+<div class="text">
+<p>A language model answers in text. An app needs a title, a number, a list. The usual bridge is to ask for JSON and read it with Dart&rsquo;s <code>jsonDecode</code>, which has two problems.</p>
+<p>It needs the whole reply, so people look at an empty screen until the last character arrives. And it stops at the first mistake. Small models wrap their JSON in code marks, leave out a field, or put a quote where it breaks everything.</p>
+<p>I wanted an app to show each part as soon as it was known, and to be honest about the parts that weren&rsquo;t.</p>
+</div></section>
+
+<section class="part"><h2>The main decision</h2>
+<div class="text">
+<p>A wrong value that was quietly repaired looks exactly like a right one. If the package guesses badly, nobody notices. So there is one rule: a mistake is repaired only if it can mean one thing, and every repair is reported. Anything else is rejected, and the model is asked again with a list of what was wrong.</p></div>
+<div class="sides"><div><h3>One meaning: repaired</h3><ul><li>Code marks or other text around the object</li><li>Commas at the end, and comments</li><li>Single quotes, curly quotes, keys with no quotes</li><li>True, False and None</li><li>Raw line breaks inside text</li></ul></div>
+<div><h3>More than one: rejected</h3><ul><li>A missing comma, or a stray quote inside text</li><li>A wrong type, such as &ldquo;25&rdquo; for a number</li><li>A missing field, or one nobody asked for</li><li>A reply that was cut off</li></ul></div></div>
+<div class="text"><p>This has a cost. In the benchmark, json_repair_flutter accepted 228 of 360 replies and StructuredKit accepted 224 before any retry. But 109 of the 228 had every field right, against 115 of the 224. I would rather ask twice than show something false. The full reasoning is in <a href="https://github.com/ShubhamShrivastava26/structured_kit/blob/main/doc/how-it-works.md#why-it-does-not-guess">how it works</a>.</p></div>
+</section>
+
+<section class="part full"><h2>Designing the wait</h2>
+<div class="shots"><picture><source srcset="/img/structuredkit-dark-480.webp" media="(prefers-color-scheme: dark)"><img src="/img/structuredkit-light-480.webp" width="480" height="1043" loading="lazy" alt="The example app on an iOS simulator. A finished soup recipe says Done, with 2 repairs, and the raw reply below marks the code fence that was removed."></picture></div>
+<div class="text">
+<p>The package comes with <a href="https://github.com/ShubhamShrivastava26/structured_kit/tree/main/example">an example app</a>: one recipe card that fills in from saved replies. It is where I worked out how a half-finished answer should look.</p>
+<h3>The card never jumps in from nothing</h3><p>All five fields are there from the start, as soft blocks. People can see what is coming before it comes.</p>
+<h3>Numbers arrive whole</h3><p>Text can grow word by word, but 56 must never appear as 5 first. Numbers and choices stay hidden until they are finished.</p>
+<h3>A tick means finished</h3><p>Text that is still arriving is slightly faded. When a field is complete, it gets a small tick. You always know which parts to trust.</p>
+<h3>It says what went wrong</h3><p>A line at the top gives the state in plain words. When a reply is rejected, the reason stays on screen during the retry.</p>
+<h3>Repairs are in the open</h3><p>The raw reply sits under the card, with each repair marked and named. Nothing is fixed behind your back.</p>
+<h3>It works by ear, and without motion</h3><p>Screen readers get one item for each field, and hear when the state changes. If someone has asked for less movement, the animations are off.</p>
+</div></section>
+
+<section class="part"><h2>What the benchmark showed</h2>
+<div class="text"><p>Three small models each answered 120 prompts in two ways: with the schema only described in the prompt, and with the model&rsquo;s own schema mode. The repair rules were frozen before these replies were scored. The results were less flattering than I hoped, and more useful.</p></div>
+<div class="wide"><table><caption>Valid replies out of 360, with the schema only in the prompt</caption>
+<thead><tr><th scope="col">Read with</th><th scope="col">Valid</th><th scope="col">0 to 360</th></tr></thead><tbody>
+<tr><th scope="row">jsonDecode</th><td class="n">170</td><td><span class="track"><b style="width:47.2%"></b></span></td></tr>
+<tr><th scope="row">jsonDecode, extra text removed</th><td class="n">224</td><td><span class="track"><b style="width:62.2%"></b></span></td></tr>
+<tr class="ours"><th scope="row">StructuredKit, no retry</th><td class="n">224</td><td><span class="track"><b style="width:62.2%"></b></span></td></tr>
+<tr class="ours"><th scope="row">StructuredKit, one retry</th><td class="n">239</td><td><span class="track"><b style="width:66.4%"></b></span></td></tr>
+<tr><th scope="row">partial_json 0.2.0</th><td class="n">224</td><td><span class="track"><b style="width:62.2%"></b></span></td></tr>
+<tr><th scope="row">llm_schema 0.1.0</th><td class="n">224</td><td><span class="track"><b style="width:62.2%"></b></span></td></tr>
+<tr><th scope="row">json_repair_flutter 2.0.2</th><td class="n">228</td><td><span class="track"><b style="width:63.3%"></b></span></td></tr>
+</tbody></table></div>
+<p class="note">Only StructuredKit was given a retry here. Every figure is from <a href="https://github.com/ShubhamShrivastava26/structured_kit/blob/main/benchmark/results/held_back.md">the saved results</a>, which also have each model on its own and the 95% ranges. <a href="https://github.com/ShubhamShrivastava26/structured_kit/blob/main/benchmark/README.md">How it was measured</a>.</p>
+<div class="text">
+<h3>Repair is not the reason to use it</h3><p>On these models, repair added nothing beyond removing the text around the JSON. Two other packages read exactly as many replies, and one read a few more.</p>
+<h3>Use schema mode if the model has it</h3><p>With schema mode on, all 360 replies were valid, whichever tool read them. It is the package&rsquo;s default.</p>
+<h3>Valid is not the same as correct</h3><p>Of those 360 valid replies, only 141 had every field right. The shape can be perfect and the facts wrong, so an app still has to check the values that matter.</p>
+<p>What is left is what I would choose it for: typed fields while the reply arrives, no code generation, a clear reason for every rejection, and one retry that uses it.</p>
+</div></section>
+
+<section class="part"><h2>Where it has not been tried</h2>
+<div class="text"><p>I ran it with models in Ollama, on an iOS simulator and on an Android emulator. It has not run on a real phone.</p>
+<p>The adapters for Anthropic and Gemini were built from their documentation and have not been tried with the real services. The OpenAI-style adapter works with Ollama, but has not been tried with OpenAI itself. <a href="https://github.com/ShubhamShrivastava26/structured_kit#connect-a-model">The README says the same</a>.</p></div></section>
+
+<section class="part"><h2>What I would do next</h2>
+<div class="text">
+<h3>Put it on real phones</h3><p>The example app can connect to a model that runs on the device. I want to see how the waiting feels at the speed of a real phone.</p>
+<h3>Test the other three services</h3><p>Real replies from OpenAI, Anthropic and Gemini should replace the ones I took from documentation.</p>
+<h3>Measure more than small models</h3><p>All three models in the benchmark are small. Larger ones may fail in different ways, or not at all.</p>
+</div></section>
+<section class="case-end"><a class="go" href="/#skills">See what else I can do</a></section>
