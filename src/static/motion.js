@@ -20,22 +20,27 @@
     });
   }
 
+  const hero = document.querySelector('.hero');
   const work = document.querySelector('.work');
   const panels = work ? all('.panel', work) : [];
-  // A panel can be hidden under the next one. Bring it back when its link gets the focus.
+  let hold = 0; // How far the page scrolls while a finished panel stands still.
+  // The opening and the panels can be hidden under the next one. Bring them back when their link gets the focus.
+  hero?.addEventListener('focusin', (event) => {
+    if (event.target.matches(':focus-visible')) scrollTo({ top: 0, behavior: 'instant' });
+  });
   work?.addEventListener('focusin', (event) => {
     if (!event.target.matches(':focus-visible')) return;
     let top = work.getBoundingClientRect().top + scrollY;
     for (const panel of panels) {
       if (panel.contains(event.target)) return scrollTo({ top, behavior: 'instant' });
-      top += panel.offsetHeight;
+      top += panel.offsetHeight + hold;
     }
   });
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   root.classList.add('moves');
 
-  // Headings rise word by word.
+  // The contact heading rises word by word.
   for (const heading of all('[data-rise]')) {
     let n = 0;
     for (const node of [...heading.childNodes]) {
@@ -79,35 +84,62 @@
   }
   let last = scrollY;
   let queued = false;
+  let before = 0;
 
-  function frame() {
+  function measure() {
+    hold = panels.length ? parseFloat(getComputedStyle(panels[0]).marginBottom) : 0;
+    const under = document.querySelector('.bar').offsetHeight;
+    if (hero) root.style.setProperty('--pin', `${Math.min(under, innerHeight - hero.offsetHeight)}px`);
+  }
+
+  // Drawings follow the scroll with a slight lag, so a mouse wheel doesn't make them jump.
+  const shown = new Map();
+  function ease(element, name, target, step) {
+    const key = shown.get(element) ?? {};
+    const from = key[name] ?? target;
+    const next = Math.abs(target - from) < 0.0008 ? target : from + (target - from) * step;
+    key[name] = next;
+    shown.set(element, key);
+    return next;
+  }
+
+  function frame(now = performance.now()) {
     queued = false;
+    const step = 1 - Math.exp(-Math.min(50, now - before || 16) / 90);
+    before = now;
     const high = innerHeight;
     const y = scrollY;
     const writes = [];
+    let moving = false;
+    const follow = (element, name, target) => {
+      const value = ease(element, name, target, step);
+      if (value !== target) moving = true;
+      writes.push([element, name, value]);
+      return value;
+    };
     for (const element of scrubs) {
       const { top, height } = element.getBoundingClientRect();
       if (top > high * 1.2 || top + height < -high * 0.2) continue;
       const kind = element.dataset.scrub;
-      const p = kind === 'leave' ? -top / height
-        : kind === 'grow' ? (high - top) / (high * 0.6)
+      const p = kind === 'grow' ? (high - top) / (high * 0.6)
         : kind === 'drift' ? (high * 0.8 - top) / (high * 0.7 + height * 0.4)
         : (high - top) / (high + height);
-      writes.push([element, '--p', clamp(p)]);
+      follow(element, '--p', clamp(p));
     }
     if (panels.length) {
       let top = work.getBoundingClientRect().top;
       for (const panel of panels) {
         const height = panel.offsetHeight;
-        if (top < high && top > -height * 1.1) {
-          const p = clamp((high * 0.75 - top) / (high * 0.95));
-          writes.push([panel, '--p', p], [panel, '--out', clamp(-top / height)]);
+        // Finished exactly when the panel arrives. Then it holds.
+        if (top < high * 1.2 && top > -(height + hold) * 1.1) {
+          const p = follow(panel, '--p', clamp(1 - top / (high * 0.85)));
+          follow(panel, '--out', clamp((-top - hold) / height));
           if (rider && panel.contains(rider)) {
-            const point = curve[Math.round(p * (curve.length - 1))];
+            const point = curve[Math.round(p * 0.86 * (curve.length - 1))];
             writes.push([rider, '--x', point.x / 1000], [rider, '--y', point.y / 640]);
           }
         }
-        top += height;
+        top += height + hold;
       }
     }
     let lit = null;
@@ -126,46 +158,24 @@
       last = y;
     }
     dispatchEvent(new Event('moved'));
+    if (moving) queue();
   }
-  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
   addEventListener('scroll', queue, { passive: true });
-  addEventListener('resize', queue);
+  addEventListener('resize', () => { measure(); queue(); });
   bar.addEventListener('focusin', () => bar.classList.remove('away'));
+  measure();
   frame();
 
   if (!matchMedia('(hover: hover)').matches) return;
 
-  // The headline is one variable font. Letters near the pointer lose weight.
-  const title = document.querySelector('.hero h1');
-  title?.addEventListener('pointerenter', () => {
-    title.setAttribute('aria-label', title.textContent.trim().replace(/\s+/g, ' '));
-    for (const line of all('.line > span', title)) {
-      line.setAttribute('aria-hidden', 'true');
-      line.replaceChildren(...[...line.textContent].map((letter) =>
-        Object.assign(document.createElement('span'), { textContent: letter, className: 'l' })));
-    }
-    const letters = all('.l', title);
-    let at = null;
-    const weigh = () => {
-      const boxes = letters.map((letter) => letter.getBoundingClientRect());
-      const reach = innerWidth * 0.13;
-      letters.forEach((letter, i) => {
-        const away = at ? Math.hypot(boxes[i].left + boxes[i].width / 2 - at.x, (boxes[i].top + boxes[i].height / 2 - at.y) * 1.2) : reach;
-        letter.style.fontWeight = Math.round(750 - 350 * (1 - clamp(away / reach)));
-      });
-    };
-    title.addEventListener('pointermove', (event) => { at = { x: event.clientX, y: event.clientY }; requestAnimationFrame(weigh); });
-    title.addEventListener('pointerleave', () => { at = null; requestAnimationFrame(weigh); });
-  }, { once: true });
-
-  // Panels know where the pointer is.
-  for (const panel of panels) {
+  // Palette columns open up under the pointer.
+  for (const panel of all('.panel')) {
     const columns = all('.cols b', panel);
+    if (!columns.length) continue;
     panel.addEventListener('pointermove', (event) => {
       const x = event.clientX / innerWidth;
-      panel.style.setProperty('--mx', x.toFixed(3));
-      panel.style.setProperty('--my', (event.clientY / innerHeight).toFixed(3));
-      columns.forEach((column, i) => { column.style.flexGrow = 1 + 2.4 * clamp(1 - Math.abs(x * 5 - i - 0.5) / 1.5); });
+      columns.forEach((column, i) => { column.style.flexGrow = 1 + 1.2 * clamp(1 - Math.abs(x * 5 - i - 0.5) / 1.5); });
     });
     panel.addEventListener('pointerleave', () => columns.forEach((column) => { column.style.flexGrow = ''; }));
   }

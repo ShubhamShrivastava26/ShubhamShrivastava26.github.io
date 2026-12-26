@@ -3,30 +3,30 @@
 "title":"Fetchbox, an API client for phones, by Kumar Shubham",
 "description":"Fetchbox is an API client for iOS and Android, built with Flutter. It reads multi-megabyte JSON without lag, and has no account and no analytics."
 }-->
-<section class="top panel p-fetch" data-scrub="leave"><div class="inner">
+<section class="top panel p-fetch"><div class="inner">
 {{art:fetch}}
 <h1 class="name" style="view-transition-name:fetchbox">Fetchbox</h1>
 <div class="tag"><p>An API client that works on a phone.</p><p>Build a request, send it, and read the answer as a tree. No account, no analytics, and it only makes the network calls you send.</p><p>Flutter, for iOS and Android</p><p class="links"><a class="go" href="https://github.com/ShubhamShrivastava26/fetchbox">Fetchbox on GitHub</a></p></div>
 </div></section>
 
-<section class="play"><h2 data-rise>Tap a line to get its path</h2>
+<section class="play"><h2>Tap a line to get its path</h2>
 <div class="tree" data-tree><pre>{"id": 1, "name": "Leanne Graham", "address": {"city": "Gwenborough", "geo": {"lat": "-37.3159", "lng": "81.1496"}}, "website": "hildegard.org"}</pre></div>
 <div class="controls"><p role="status" class="tree-path">Tap an object to fold it.</p></div>
 <p class="note">A small copy of the idea, made for this page. In the app, a long press copies the path. The data is a test user from JSONPlaceholder.</p></section>
 
-<section class="part"><h2 data-rise>Read bytes, not objects</h2><div class="text" data-in>
+<section class="part"><h2>Read bytes, not objects</h2><div class="text" data-in>
 <p>The usual way to open JSON builds an object for every value. A big response has hundreds of thousands of them, and copying them all between threads is slow.</p>
 <p>Fetchbox goes over the raw bytes once, in the background, and keeps flat lists of numbers: how deep each line is, where its text starts, and where its branch ends. To fold a branch, it jumps straight to that end. Only the rows on screen are ever built.</p></div>
 <p class="stat" data-scrub><b>170</b><small> ms</small></p>
 <p class="note">About 170 ms on a laptop, for a 5.3 MB document with 540,000 values. <a href="https://github.com/ShubhamShrivastava26/fetchbox#engineering-highlights">The README has the details</a>. It has not been measured on a mid-range phone yet; that is on the list.</p></section>
 
-<section class="part"><h2 data-rise>Built for thumbs</h2><div class="text" data-in>
+<section class="part"><h2>Built for thumbs</h2><div class="text" data-in>
 <h3>Paste from the browser</h3><p>Copy a request from your browser&rsquo;s developer tools as cURL, paste it, and check what was understood before you save it. An option the app doesn&rsquo;t know becomes a warning, not a failure.</p>
 <h3>Send once</h3><p>A double tap on Send sends one request. While it runs, the same button cancels it.</p>
 <h3>Secrets stay secret</h3><p>Secret values live in the iOS Keychain or the Android Keystore, never in the database. Copy a request out, and they stay as named variables.</p>
 <h3>Every movement means something</h3><p>Animations last 150 to 250 ms, and each one shows that something changed. With Reduce Motion on, screens change at once, and a test checks it.</p></div></section>
 
-<section class="part"><h2 data-rise>On the list</h2><div class="text" data-in>
+<section class="part"><h2>On the list</h2><div class="text" data-in>
 <p>Comparing two responses, a value you can watch from the home screen, a timing chart, and importing Postman collections. <a href="https://github.com/ShubhamShrivastava26/fetchbox#roadmap">See the full list</a>.</p></div></section>
 
 <a class="next-app f-rec" href="/resilient-recorder/"><span>Next</span><strong style="view-transition-name:resilient-recorder">Resilient&shy;Recorder</strong></a>

@@ -110,7 +110,7 @@
         const box = panel.getBoundingClientRect();
         if (box.top > innerHeight || box.bottom < 0) return;
         const style = panel.style;
-        const next = 1 + 3.2 * (+style.getPropertyValue('--p') + +style.getPropertyValue('--out')) + 1.6 * +style.getPropertyValue('--mx') + 1.2 * +style.getPropertyValue('--my');
+        const next = 1 + 3.2 * (+style.getPropertyValue('--p') + +style.getPropertyValue('--out'));
         if (Math.abs(next - time) < 0.004) return;
         time = next;
         draw();
